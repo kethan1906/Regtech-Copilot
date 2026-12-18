@@ -69,12 +69,12 @@ def generate(seed: int = 42, n_background: int = 2500, max_step: int = 200):
                          acct(), 0, new_o=0))
 
     # Planted: pass-through chains (TRANSFER in, then CASH_OUT shortly after).
-    for _ in range(10):
+    for i in range(10):
         mule, step = acct(), rng.randint(1, max_step - 4)
         amount = rng.uniform(20000, 80000)
         rows.append(_row(step, "TRANSFER", amount, acct(), amount * 2, mule, 0))
         # Half cash out everything (pass-through + drained); half cash out ~60%.
-        out = amount if _ % 2 == 0 else amount * 0.6
+        out = amount if i % 2 == 0 else amount * 0.6
         rows.append(_row(step + rng.randint(1, 3), "CASH_OUT", out, mule, amount,
                          acct(), 0))
 

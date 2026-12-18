@@ -1,11 +1,13 @@
-from flask import Flask, Response, g, jsonify, render_template, request
+import os
 import tempfile
 
+from flask import Flask, Response, g, jsonify, render_template, request
+
 import config
-from database.db import get_connection
-from services.report_service import build_summary, flagged_csv
-from services.monitoring_service import run_monitoring
+from database.db import get_connection, init_db
 from scripts.import_data import import_transactions
+from services.monitoring_service import run_monitoring
+from services.report_service import build_summary, flagged_csv
 from services.transaction_service import VALID_RISK_LEVELS, list_transactions
 
 
@@ -49,6 +51,10 @@ def create_app(database_path=None) -> Flask:
     def db():
         if "db" not in g:
             g.db = get_connection(app.config["DATABASE_PATH"])
+            if not app.config.get("SCHEMA_READY"):
+                # Create any missing tables once, so the app also works before setup_demo has run.
+                init_db(g.db)
+                app.config["SCHEMA_READY"] = True
         return g.db
 
     @app.teardown_appcontext
@@ -139,7 +145,6 @@ def create_app(database_path=None) -> Flask:
         finally:
             if temp_path:
                 try:
-                    import os
                     os.remove(temp_path)
                 except OSError:
                     pass

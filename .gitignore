@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.env
+.DS_Store
+*.db
+*.sqlite3
+# Large real datasets (e.g. PaySim) should not be committed
+data/PS_*.csv
+data/transactions.csv
