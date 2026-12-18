@@ -90,6 +90,10 @@ Invalid parameters return HTTP 400 with `{"error": ...}`. The CSV export neutral
 
 `pytest` runs 41 tests: rule boundaries and risk levels, the SQL monitoring pass checked against an independent brute-force implementation, look-back window edge cases, importer validation/rollback, SQL-injection safety, every API endpoint and error path, CSV export, and empty-database behaviour. The dashboard JavaScript has no automated test in this repo.
 
+## Development Status
+
+**Completed.** CSV import, the four monitoring rules, risk levels, the REST API, the dashboard and the CSV compliance report are implemented; the tests above cover everything except the dashboard JavaScript. It is a demo-scale tool, and Limitations lists what it does not do.
+
 ## Limitations
 
 - No authentication or authorisation: treat it as an internal/demo tool and do not expose it publicly.
